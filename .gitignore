@@ -1,0 +1,73 @@
+
+Enmanuel De Jesus
+11:18 PM (0 minutes ago)
+to me
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Control PRO</title>
+<style>
+body {font-family: Arial; text-align:center;}
+.box {border:1px solid #ccc; padding:15px; margin:10px;}
+.timer {font-size:30px;}
+</style>
+</head>
+<body>
+
+<h1>Control de Infracciones</h1>
+
+<div class="box">
+<h3>Persona 1</h3>
+Nombre: <input id="n1"><br>
+Menores: <input id="m1" type="number"><br>
+Mayores: <input id="M1" type="number"><br>
+<div class="timer" id="t1">00:00</div>
+</div>
+
+<div class="box">
+<h3>Persona 2</h3>
+Nombre: <input id="n2"><br>
+Menores: <input id="m2" type="number"><br>
+Mayores: <input id="M2" type="number"><br>
+<div class="timer" id="t2">00:00</div>
+</div>
+
+<button onclick="calcular()">Iniciar</button>
+
+<h2 id="ganador"></h2>
+
+<script>
+function tiempo(min, may){
+if(may >= 3) return 1440;
+if(min >= 5) return 720;
+return (min*30)+(may*60);
+}
+
+function reloj(id, minutos){
+let t = minutos*60;
+let i = setInterval(()=>{
+let m = Math.floor(t/60);
+let s = t%60;
+document.getElementById(id).innerHTML =
+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+if(t<=0) clearInterval(i);
+t--;
+},1000);
+}
+
+function calcular(){
+let t1 = tiempo(m1.value, M1.value);
+let t2 = tiempo(m2.value, M2.value);
+
+reloj("t1", t1);
+reloj("t2", t2);
+
+let g = t1>t2 ? n1.value : t2>t1 ? n2.value : "Empate";
+ganador.innerHTML = "Más infracciones: " + g;
+}
+</script>
+
+</body>
+</html>
